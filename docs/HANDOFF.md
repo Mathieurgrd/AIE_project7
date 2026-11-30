@@ -18,6 +18,7 @@ Date : **2026-11-25**
 | GitHub Actions CI/CD | **Fait** (D-020) |
 | Logs + drift Evidently | **Fait** (D-021) |
 | Optimisation ONNX / profiling | **Fait** (D-022) |
+| Notebook drift + screenshots stockage | **Fait** (`04_drift_analysis.ipynb`, `screenshots/prod_*.png`) |
 
 ## Champion
 - LightGBM Optuna — seuil\* **0.52**, coût\* ≈ **29962**

@@ -303,6 +303,18 @@ Dernière màj : **2026-10-09** (SHAP + Registry)
 
 ---
 
+## D-023 — Notebook drift + screenshots stockage (livrables)
+
+- **Statut :** Accepté (2026-11-30)
+- **Contexte :** Grille livrables demande analyse drift **au format notebook** + screenshots du stockage prod.
+- **Décision :**
+  - Conserver le script `src/run_drift_analysis.py` comme source automatisable.
+  - Ajouter `notebooks/04_drift_analysis.ipynb` (narration + réutilisation des fonctions du script).
+  - Screenshots : `screenshots/prod_storage_jsonl.png`, `screenshots/prod_drift_analysis.png`.
+- **Pourquoi pas tout mettre dans le notebook seul :** le CLI reste utilisable hors Jupyter ; le notebook répond au format attendu sans dupliquer la logique.
+
+---
+
 ## D-019 — Dépôt Git « lean » (partie 2 étape 1, partiel)
 
 - **Statut :** Accepté (2026-11-21)
@@ -342,3 +354,4 @@ Dernière màj : **2026-10-09** (SHAP + Registry)
 | D-020 | GitHub Actions CI/CD |
 | D-021 | Logs + drift Evidently |
 | D-022 | Optimisation ONNX Runtime |
+| D-023 | Notebook drift + screenshots stockage |

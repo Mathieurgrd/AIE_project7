@@ -308,6 +308,9 @@ Artefacts :
   reports/drift/drift_report.html   — rapport Evidently
   reports/drift/drift_summary.md    — synthèse mentor
   reports/drift/ops_summary.json    — métriques ops
+  notebooks/04_drift_analysis.ipynb — livrable narratif (réutilise le script)
+  screenshots/prod_storage_jsonl.png — preuve stockage JSONL
+  screenshots/prod_drift_analysis.png — preuve analyse drift/ops
 
 
 --------------------------------------------------------------------------------
