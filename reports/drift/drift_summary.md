@@ -11,10 +11,10 @@
 - Rapport HTML : `reports/drift/drift_report.html`
 
 ## Anomalies opérationnelles (logs API)
-- Appels : 8
-- OK : 3 | erreurs/validation : 5
-- Taux d'erreur : 0.625
-- Latence mean / p95 / max (ms) : 62.75797494163271 / 75.57213966792915 / 76.6824996098876
+- Appels : 18
+- OK : 5 | erreurs/validation : 13
+- Taux d'erreur : 0.7222222222222222
+- Latence mean / p95 / max (ms) : 42.066933296155185 / 74.83189970662352 / 76.6824996098876
 - Alerte taux d'erreur > 5 % : True
 - Alerte latence p95 > 500 ms : False
 

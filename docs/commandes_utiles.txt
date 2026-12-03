@@ -283,7 +283,9 @@ Docker (Docker Desktop doit être démarré — icône baleine active) :
 
 Impact :
   Charge le modèle UNE fois au démarrage (lifespan).
-  Écrit des logs JSONL dans logs/predictions.jsonl (ignoré par Git).
+  Runtime défaut ONNX ; si .onnx absent → erreur (pas de bascule silencieuse LGBM).
+  Logs : JSONL + BDD SQLite logs/predictions.db (ignorés par Git).
+  CODE_GENDER accepté : F ou M uniquement.
   Ne dépend PAS de mlflow.db pour prédire (lit models/champion_lgbm_optuna.onnx).
   Image basée sur requirements-api.txt (onnxruntime, sans LightGBM).
 
@@ -308,6 +310,9 @@ Artefacts :
   reports/drift/drift_report.html   — rapport Evidently
   reports/drift/drift_summary.md    — synthèse mentor
   reports/drift/ops_summary.json    — métriques ops
+  notebooks/04_drift_analysis.ipynb — livrable narratif (réutilise le script)
+  screenshots/prod_storage_jsonl.png — preuve stockage JSONL
+  screenshots/prod_drift_analysis.png — preuve analyse drift/ops
 
 
 --------------------------------------------------------------------------------

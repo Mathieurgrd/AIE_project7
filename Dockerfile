@@ -1,7 +1,7 @@
 # Image API scoring crédit (partie 2) — deps runtime seulement.
 # Build : docker build -t credit-scoring-api .
 # Run  : docker run --rm -p 8000:8000 credit-scoring-api
-# Runtime défaut : ONNX (étape 4). Fallback local : SCORING_RUNTIME=lgbm
+# Runtime défaut : ONNX (étape 4). Pas de fallback silencieux vers LightGBM.
 
 FROM python:3.11-slim
 

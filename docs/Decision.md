@@ -303,6 +303,30 @@ Dernière màj : **2026-10-09** (SHAP + Registry)
 
 ---
 
+## D-024 — Correctifs soutenance (README, ONNX strict, BDD logs, CODE_GENDER)
+
+- **Statut :** Accepté (2026-12-03)
+- **Décision :**
+  - README d’exécution bout-en-bout.
+  - Plus de fallback silencieux LGBM si ONNX manquant (fail fast ; `SCORING_RUNTIME=lgbm` seulement si explicite).
+  - Logs aussi en **SQLite** (`logs/predictions.db`) en plus du JSONL.
+  - `CODE_GENDER` API restreint à **F** ou **M**.
+- **Validation :** pytest 9 passed.
+
+---
+
+## D-023 — Notebook drift + screenshots stockage (livrables)
+
+- **Statut :** Accepté (2026-11-30)
+- **Contexte :** Grille livrables demande analyse drift **au format notebook** + screenshots du stockage prod.
+- **Décision :**
+  - Conserver le script `src/run_drift_analysis.py` comme source automatisable.
+  - Ajouter `notebooks/04_drift_analysis.ipynb` (narration + réutilisation des fonctions du script).
+  - Screenshots : `screenshots/prod_storage_jsonl.png`, `screenshots/prod_drift_analysis.png`.
+- **Pourquoi pas tout mettre dans le notebook seul :** le CLI reste utilisable hors Jupyter ; le notebook répond au format attendu sans dupliquer la logique.
+
+---
+
 ## D-019 — Dépôt Git « lean » (partie 2 étape 1, partiel)
 
 - **Statut :** Accepté (2026-11-21)
@@ -342,3 +366,5 @@ Dernière màj : **2026-10-09** (SHAP + Registry)
 | D-020 | GitHub Actions CI/CD |
 | D-021 | Logs + drift Evidently |
 | D-022 | Optimisation ONNX Runtime |
+| D-023 | Notebook drift + screenshots stockage |
+| D-024 | README + ONNX strict + SQLite logs + CODE_GENDER |
