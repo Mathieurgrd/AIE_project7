@@ -77,31 +77,40 @@ def build_reference(n: int = 2000) -> pd.DataFrame:
 
 
 def load_features_from_logs() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Retourne (features_df, ops_df) depuis le JSONL API."""
-    if not LOG_PATH.exists():
-        return pd.DataFrame(), pd.DataFrame()
-
+    """Retourne (features_df, ops_df) depuis la BDD SQLite, sinon JSONL."""
     rows_feat: list[dict] = []
     rows_ops: list[dict] = []
-    with LOG_PATH.open(encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line:
-                continue
-            rec = json.loads(line)
-            rows_ops.append(
-                {
-                    "ts_utc": rec.get("ts_utc"),
-                    "status": rec.get("status"),
-                    "http_status": rec.get("http_status"),
-                    "latency_ms": rec.get("latency_ms"),
-                    "decision": rec.get("decision"),
-                    "proba_default": rec.get("proba_default"),
-                }
-            )
-            feats = rec.get("features")
-            if isinstance(feats, dict) and rec.get("status") == "ok":
-                rows_feat.append(feats)
+
+    # 1) BDD (persistance principale)
+    try:
+        from api.db import fetch_ok_features, fetch_ops_rows
+
+        rows_feat = fetch_ok_features()
+        rows_ops = fetch_ops_rows()
+    except Exception:  # noqa: BLE001 — fallback JSONL si import/DB indispo
+        rows_feat, rows_ops = [], []
+
+    # 2) Fallback JSONL si BDD vide
+    if not rows_ops and LOG_PATH.exists():
+        with LOG_PATH.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                rows_ops.append(
+                    {
+                        "ts_utc": rec.get("ts_utc"),
+                        "status": rec.get("status"),
+                        "http_status": rec.get("http_status"),
+                        "latency_ms": rec.get("latency_ms"),
+                        "decision": rec.get("decision"),
+                        "proba_default": rec.get("proba_default"),
+                    }
+                )
+                feats = rec.get("features")
+                if isinstance(feats, dict) and rec.get("status") == "ok":
+                    rows_feat.append(feats)
 
     ops = pd.DataFrame(rows_ops)
     if not rows_feat:

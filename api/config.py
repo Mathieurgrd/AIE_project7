@@ -14,6 +14,8 @@ CAT_MAPS_PATH = ROOT / "models" / "champion_lgbm_cat_maps.json"
 SCHEMA_PATH = ROOT / "reports" / "api_feature_schema.json"
 LOG_DIR = ROOT / "logs"
 PREDICTION_LOG = LOG_DIR / "predictions.jsonl"
+# BDD locale des logs de production (SQLite = PoC BDD sans service externe).
+PREDICTION_DB = Path(os.environ.get("PREDICTION_DB", str(LOG_DIR / "predictions.db")))
 
 # Fallback si le schéma JSON est incomplet (ne devrait pas arriver en prod locale).
 DEFAULT_THRESHOLD = 0.52

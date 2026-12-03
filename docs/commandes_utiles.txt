@@ -283,7 +283,9 @@ Docker (Docker Desktop doit être démarré — icône baleine active) :
 
 Impact :
   Charge le modèle UNE fois au démarrage (lifespan).
-  Écrit des logs JSONL dans logs/predictions.jsonl (ignoré par Git).
+  Runtime défaut ONNX ; si .onnx absent → erreur (pas de bascule silencieuse LGBM).
+  Logs : JSONL + BDD SQLite logs/predictions.db (ignorés par Git).
+  CODE_GENDER accepté : F ou M uniquement.
   Ne dépend PAS de mlflow.db pour prédire (lit models/champion_lgbm_optuna.onnx).
   Image basée sur requirements-api.txt (onnxruntime, sans LightGBM).
 

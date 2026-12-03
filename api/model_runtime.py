@@ -2,7 +2,8 @@
 Chargement UNIQUE du modèle au démarrage de l'API.
 
 Défaut : ONNX Runtime (étape 4 — latence).
-Fallback : LightGBM + pandas si SCORING_RUNTIME=lgbm ou ONNX absent.
+Si artefacts ONNX absents → erreur explicite (pas de bascule silencieuse).
+Fallback LightGBM uniquement si SCORING_RUNTIME=lgbm est forcé.
 """
 
 from __future__ import annotations
@@ -132,13 +133,22 @@ def load_runtime() -> Predictor:
         prefer = "onnx"
 
     if prefer == "onnx":
-        if ONNX_PATH.exists() and CAT_MAPS_PATH.exists():
-            _runtime = _load_onnx()
-            return _runtime
-        # Fallback silencieux si artefacts ONNX absents (dev partiel).
-        _runtime = _load_lgbm()
+        missing = []
+        if not ONNX_PATH.exists():
+            missing.append(str(ONNX_PATH))
+        if not CAT_MAPS_PATH.exists():
+            missing.append(str(CAT_MAPS_PATH))
+        if missing:
+            raise FileNotFoundError(
+                "SCORING_RUNTIME=onnx mais artefact(s) manquant(s): "
+                + ", ".join(missing)
+                + ". Régénérer via: uv run python -m src.run_optimize_inference "
+                + "(ou SCORING_RUNTIME=lgbm explicitement pour le fallback historique)."
+            )
+        _runtime = _load_onnx()
         return _runtime
 
+    # Uniquement si l'opérateur force SCORING_RUNTIME=lgbm (debug / legacy).
     _runtime = _load_lgbm()
     return _runtime
 

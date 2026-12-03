@@ -95,6 +95,22 @@ def validate_features(features: dict[str, Any]) -> dict[str, Any]:
                     "value": value,
                 }
             )
+            continue
+
+        # Règle métier API : genre codé F / M uniquement (pas XNA ni autre).
+        if name == "CODE_GENDER":
+            gender = str(value).strip().upper()
+            if gender not in {"F", "M"}:
+                errors.append(
+                    {
+                        "code": "out_of_range",
+                        "feature": "CODE_GENDER",
+                        "message": "CODE_GENDER doit être F ou M",
+                        "value": value,
+                    }
+                )
+            else:
+                features[name] = gender
 
     if errors:
         raise InputValidationError(errors)

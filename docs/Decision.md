@@ -303,6 +303,18 @@ Dernière màj : **2026-10-09** (SHAP + Registry)
 
 ---
 
+## D-024 — Correctifs soutenance (README, ONNX strict, BDD logs, CODE_GENDER)
+
+- **Statut :** Accepté (2026-12-03)
+- **Décision :**
+  - README d’exécution bout-en-bout.
+  - Plus de fallback silencieux LGBM si ONNX manquant (fail fast ; `SCORING_RUNTIME=lgbm` seulement si explicite).
+  - Logs aussi en **SQLite** (`logs/predictions.db`) en plus du JSONL.
+  - `CODE_GENDER` API restreint à **F** ou **M**.
+- **Validation :** pytest 9 passed.
+
+---
+
 ## D-023 — Notebook drift + screenshots stockage (livrables)
 
 - **Statut :** Accepté (2026-11-30)
@@ -355,3 +367,4 @@ Dernière màj : **2026-10-09** (SHAP + Registry)
 | D-021 | Logs + drift Evidently |
 | D-022 | Optimisation ONNX Runtime |
 | D-023 | Notebook drift + screenshots stockage |
+| D-024 | README + ONNX strict + SQLite logs + CODE_GENDER |

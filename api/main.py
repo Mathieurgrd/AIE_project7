@@ -22,6 +22,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from api.config import MODEL_PATH, ONNX_PATH, SCHEMA_PATH, get_threshold, load_schema
+from api.db import init_db
 from api.logging_utils import append_prediction_log
 from api.model_runtime import get_runtime, load_runtime, unload_runtime
 from api.validation import InputValidationError, validate_features
@@ -43,7 +44,8 @@ class PredictResponse(BaseModel):
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # Charge le booster UNE fois — exigence consigne partie 2.
+    # BDD logs + modèle UNE fois — exigence consigne partie 2.
+    init_db()
     load_runtime()
     yield
     unload_runtime()
@@ -55,7 +57,7 @@ app = FastAPI(
         "API de prédiction de risque de défaut (LightGBM Optuna fe_v1). "
         "Le seuil métier (0.52) convertit la proba en ACCORD / REFUS."
     ),
-    version="0.1.0",
+    version="0.2.0",
     lifespan=lifespan,
 )
 

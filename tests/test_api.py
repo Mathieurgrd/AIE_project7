@@ -82,3 +82,31 @@ def test_predict_income_zero(client: TestClient, sample_features: dict):
     r = client.post("/predict", json={"features": bad})
     assert r.status_code == 422
     assert any(err.get("code") == "out_of_range" for err in r.json()["detail"])
+
+
+def test_predict_code_gender_invalid(client: TestClient, sample_features: dict):
+    bad = dict(sample_features)
+    bad["CODE_GENDER"] = "XNA"
+    r = client.post("/predict", json={"features": bad})
+    assert r.status_code == 422
+    detail = r.json()["detail"]
+    assert any(
+        err.get("code") == "out_of_range" and err.get("feature") == "CODE_GENDER"
+        for err in detail
+    )
+
+
+def test_predict_persists_to_sqlite(client: TestClient, sample_features: dict, tmp_path, monkeypatch):
+    """Un predict OK doit écrire dans la BDD SQLite."""
+    import api.config as cfg
+    from api import db as db_mod
+
+    db_file = tmp_path / "test_predictions.db"
+    monkeypatch.setattr(cfg, "PREDICTION_DB", db_file)
+    monkeypatch.setattr(db_mod, "PREDICTION_DB", db_file)
+
+    r = client.post("/predict", json={"features": sample_features})
+    assert r.status_code == 200, r.text
+    assert db_file.exists()
+    rows = db_mod.fetch_ops_rows(db_file)
+    assert any(row.get("status") == "ok" for row in rows)
